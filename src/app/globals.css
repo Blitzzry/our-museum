@@ -41,6 +41,13 @@ body {
   color: var(--color-text);
 }
 
+.secondaryText {
+  font-family: var(--font-lora), serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #131312;
+}
+
 .btn-primary {
   display: inline-flex;
   align-items: center;

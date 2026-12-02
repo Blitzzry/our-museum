@@ -1,8 +1,22 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Playfair_Display } from 'next/font/google';
+import {
+  Playfair_Display,
+  Lora,
+  Inter
+} from 'next/font/google';
 import Navbar from "@/components/Navbar";
+
+const lora = Lora({
+  subsets: ["latin"],
+  variable: "--font-lora",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
 
 const playfairDisplay = Playfair_Display({
   subsets: ['latin'],
@@ -32,9 +46,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${playfairDisplay.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="w-full h-full">
+      <body className="flex flex-col h-screen">
         <Navbar />
-        {children}
+        <main className="flex-1 min-h-0 flex flex-col">
+          {children}
+        </main>
       </body>
     </html>
   );

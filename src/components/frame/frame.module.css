@@ -1,0 +1,47 @@
+.frame {
+    position: relative;
+    width: auto;
+    flex-shrink: 0;
+}
+
+.portrait {
+    height: var(--portrait-height);
+    aspect-ratio: 2 / 3;
+}
+
+.square {
+    height: var(--other-height);
+    aspect-ratio: 1 / 1;
+}
+
+.landscape {
+    height: var(--other-height);
+    aspect-ratio: 4 / 3;
+}
+
+.panoramic {
+    height: var(--other-height);
+    aspect-ratio: 2 / 1;
+}
+
+.photoArea {
+    position: absolute;
+    overflow: hidden;
+    left: 20%;
+    top: 20%;
+    width: 60%;
+    height: 60%;
+}
+
+.photo {
+    object-fit: cover;
+}
+
+.frameOverlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+}

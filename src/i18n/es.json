@@ -22,7 +22,7 @@
     },
     "gallery": {
       "eyebrow": "NUESTRA COLECCIÓN",
-      "title": "Una galería de recuerdos",
+      "title": "Galería",
       "description": "Cada fotografía guarda una historia. Cada historia, un pedacito de nosotros.",
       "filters": {
         "all": "Todos",
@@ -34,9 +34,9 @@
       "emptyDescription": "Todavía quedan muchas fotografías por enmarcar.",
       "addButton": "Agregar fotografía"
     },
-    "story": {
+    "history": {
       "eyebrow": "EL RECORRIDO DE NUESTRA HISTORIA",
-      "title": "Nuestra línea de tiempo",
+      "title": "Nuestra historia",
       "description": "Un recorrido por los momentos que nos trajeron hasta aquí.",
       "scrollHint": "Desliza para recorrer nuestros recuerdos",
       "addButton": "Agregar nuevo momento",
