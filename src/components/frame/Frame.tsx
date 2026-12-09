@@ -1,5 +1,8 @@
 import Image from "next/image";
 import styles from "./frame.module.css"
+import portraitFrame from "../../../public/images/frames/b3756e6a-391a-4b73-b0ce-c7e91264f9d9.png";
+import squareFrame from "../../../public/images/frames/Minimal Gold Square Picture Frame.png";
+import classicFrame from "../../../public/images/frames/Classic Gold Frame on White.png";
 
 type FrameProps = {
     src: string;
@@ -7,11 +10,13 @@ type FrameProps = {
     preset: "portrait" | "square" | "landscape" | "panoramic";
 };
 
+// Imported (not string paths) so the frame art travels with the component
+// wherever it is bundled.
 const frameImages = {
-    portrait: "/images/frames/b3756e6a-391a-4b73-b0ce-c7e91264f9d9.png",
-    square: "/images/frames/Minimal Gold Square Picture Frame.png",
-    landscape: "/images/frames/Classic Gold Frame on White.png",
-    panoramic: "/images/frames/Classic Gold Frame on White.png",
+    portrait: portraitFrame,
+    square: squareFrame,
+    landscape: classicFrame,
+    panoramic: classicFrame,
 };
 
 export function Frame({

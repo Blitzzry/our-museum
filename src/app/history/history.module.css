@@ -6,51 +6,80 @@
   overflow-x: auto;
   overflow-y: hidden;
   container-type: size;
+  scrollbar-color: var(--color-wall-line) transparent;
 }
 
 .timelineCanvas {
-  --intro-width: clamp(220px, 27vw, 380px);
-  --portrait-height: clamp(160px, min(38cqh, 350px), 360px);
+  --intro-width: clamp(240px, 27vw, 380px);
+  --end-width: clamp(160px, 18vw, 260px);
+  --portrait-height: clamp(150px, min(34cqh, 330px), 340px);
   --other-height: calc(var(--portrait-height) * 0.78);
 
   display: grid;
   grid-template-rows: minmax(0, 1fr) 1px minmax(0, 1fr);
-  column-gap: clamp(24px, 3vw, 50px);
+  column-gap: clamp(48px, 5vw, 88px);
 
   width: max-content;
   height: 100%;
   min-height: 0;
 
-  padding: 0 40px;
+  padding: 0 48px;
   position: relative;
 }
 
 .intro {
   grid-column: 1;
   grid-row: 1;
-  align-self: center;
+  align-self: end;
   width: var(--intro-width);
-  padding-right: 20px;
+  padding: 0 20px 32px 0;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.intro h1 {
+.intro h1,
+.intro p {
   margin: 0;
 }
 
-.intro p {
-  margin: 8px 0 0;
+.scrollHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px !important;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
 }
 
+.scrollHint svg {
+  color: var(--color-gold);
+  animation: nudge 2.4s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+/* The corridor's rail: fades in from the intro and out at the end. */
 .timelineLine {
   grid-column: 1 / -1;
   grid-row: 2;
   width: 100%;
   height: 1px;
-  background-color: #B08A4A;
+  background: linear-gradient(to right,
+      transparent 0%,
+      var(--color-gold-deep) 8%,
+      var(--color-gold-deep) 92%,
+      transparent 100%);
 }
 
 .memory {
+  position: relative;
   width: max-content;
   min-width: 0;
   justify-self: center;
@@ -59,39 +88,62 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 8px;
+  gap: 14px;
 }
 
-.memory > div:first-child {
+.memory > .spotlight {
   flex-shrink: 0;
+}
+
+/* Marker where the memory meets the rail. */
+.dot {
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: var(--color-wall);
+  border: 1px solid var(--color-gold);
 }
 
 .top {
   grid-row: 1;
   align-self: end;
-  padding-bottom: 12px;
+  padding-bottom: 28px;
+}
+
+.top .dot {
+  bottom: -5px;
 }
 
 .bottom {
   grid-row: 3;
   align-self: start;
-  padding-top: 12px;
+  padding-top: 28px;
 }
 
-.memory h3 {
-  margin: 0;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  color: #24211D;
-  line-height: 1.4;
-  overflow-wrap: break-word;
+.bottom .dot {
+  top: -4px;
 }
 
-.memory p {
+.place {
   margin: 0;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 12px;
-  color: #817362;
-  line-height: 1.5;
+  font-family: var(--font-lora), Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+.end {
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: 32px;
+  width: var(--end-width);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollHint svg {
+    animation: none;
+  }
 }

@@ -1,0 +1,216 @@
+/* ---------- Page ---------- */
+
+.page {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* Clips sideways only (the spotlights glow past the edges); unlike the
+   scroller itself, it can't be scrolled sideways when a card takes focus. */
+.content {
+    overflow-x: clip;
+    padding: 32px 24px 64px;
+}
+
+@media (min-width: 1024px) {
+    .content {
+        padding: 56px 64px 96px;
+    }
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 40rem;
+}
+
+.ending {
+    margin: 56px 0 0;
+}
+
+/* ---------- The collection: museum placards ---------- */
+
+.collection {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    gap: 20px;
+    max-width: 72rem;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 1024px) {
+    .collection {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 40px 32px;
+        margin-top: 56px;
+    }
+}
+
+.collection > li {
+    display: flex;
+}
+
+.placard {
+    flex: 1;
+    display: flex;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    perspective: 1000px;
+    /* `translate` and `scale` (not `transform`), so the hover lift and the
+       press compose instead of replacing each other. */
+    transition:
+        translate var(--duration-ui) var(--ease-out),
+        scale var(--duration-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .placard:hover {
+        translate: 0 -4px;
+    }
+}
+
+.placard:active {
+    scale: 0.97;
+}
+
+.placard:focus-visible {
+    outline: none;
+}
+
+.placard:focus-visible .face {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
+}
+
+/* Both faces share one grid cell, so the placard is as tall as the longer
+   one. Turning is a transition on the same property, so a second tap
+   mid-turn reverses it from where it is. */
+.inner {
+    flex: 1;
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 420ms var(--ease-in-out);
+}
+
+.inner[data-turned] {
+    transform: rotateY(180deg);
+}
+
+.face {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 220px;
+    padding: 24px 20px;
+    border-radius: 4px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+@media (min-width: 1024px) {
+    .face {
+        min-height: 280px;
+        padding: 32px 24px;
+    }
+}
+
+/* Front: a dark placard with a thin gold inner frame. */
+.front {
+    background: var(--color-wall-raised);
+    box-shadow:
+        0 0 0 1px var(--color-wall-line),
+        inset 0 0 0 8px var(--color-wall-raised),
+        inset 0 0 0 9px rgba(176, 138, 74, 0.45),
+        0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+.icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--color-gold-deep);
+    color: var(--color-gold);
+}
+
+.name {
+    font-family: var(--font-playfair-display), Georgia, serif;
+    font-size: 22px;
+    line-height: 1.15;
+    color: var(--color-ink);
+    text-wrap: balance;
+}
+
+.hint {
+    font-family: var(--font-lora), Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--color-ink-muted);
+}
+
+/* Back: the detail, on a warmer surface lit from above. */
+.back {
+    transform: rotateY(180deg);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(212, 180, 122, 0.16), transparent 70%),
+        #24201A;
+    box-shadow:
+        0 0 0 1px var(--color-gold-deep),
+        0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+.detail {
+    font-family: var(--font-lora), Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-ink);
+    text-wrap: pretty;
+}
+
+@media (min-width: 1024px) {
+    .detail {
+        font-size: 17px;
+    }
+}
+
+/* ---------- Reduced motion: no turning; the faces crossfade ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .placard:hover,
+    .placard:active {
+        translate: none;
+        scale: none;
+    }
+
+    .inner,
+    .inner[data-turned] {
+        transform: none;
+    }
+
+    .back {
+        transform: none;
+    }
+
+    .face {
+        transition: opacity var(--duration-ui) ease-out;
+    }
+
+    .inner[data-turned] .front,
+    .inner:not([data-turned]) .back {
+        opacity: 0;
+    }
+}

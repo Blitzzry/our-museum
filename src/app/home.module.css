@@ -1,13 +1,24 @@
+/* The photo dissolves into the dark wall: downward on small screens,
+   toward the text column on wide ones. */
 .heroImage {
   position: relative;
   overflow: hidden;
-  mask-image: linear-gradient(to right,
-      transparent 0%,
-      black 30%,
-      black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
 
-  -webkit-mask-image: linear-gradient(to right,
-      transparent 0%,
-      black 30%,
-      black 100%);
+/* Soft vignette so the photo sits in the room instead of on top of it. */
+.heroImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 60% 45%, transparent 45%, rgba(22, 20, 15, 0.55) 100%);
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .heroImage {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 32%, black 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 32%, black 100%);
+  }
 }
