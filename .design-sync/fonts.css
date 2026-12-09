@@ -1,0 +1,12 @@
+/* The app loads these families with next/font/google (src/app/layout.tsx),
+   which exposes them as CSS variables. Outside Next the same families come
+   from Google Fonts and the same variables are defined here. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:wght@400;500;600;700&display=swap");
+
+:root {
+  --font-geist-sans: "Geist", system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, monospace;
+  --font-playfair-display: "Playfair Display";
+  --font-lora: "Lora";
+  --font-inter: "Inter";
+}

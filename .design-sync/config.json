@@ -1,0 +1,27 @@
+{
+  "pkg": "our-museum",
+  "globalName": "OurMuseum",
+  "shape": "package",
+  "entry": "./.design-sync/entry.ts",
+  "srcDir": "src/components",
+  "tsconfig": "tsconfig.json",
+  "componentSrcMap": {
+    "Navbar": "src/components/Navbar.tsx",
+    "Frame": "src/components/frame/Frame.tsx"
+  },
+  "buildCmd": "node .design-sync/build-css.mjs",
+  "cssEntry": ".design-sync/.cache/app.css",
+  "dtsPropsFor": {
+    "Frame": "/** Image URL shown inside the frame's opening (any URL or data: URI). */ src: string; /** Alt text for the photo. */ title: string; /** Frame shape. Pick with imageRatioCalculator(width, height). portrait = 2:3 at --portrait-height; square 1:1, landscape 4:3, panoramic 2:1 at --other-height. */ preset: \"portrait\" | \"square\" | \"landscape\" | \"panoramic\";",
+    "Navbar": "/** Navbar takes no props: it renders the three Spanish nav links (Inicio, Galer\u00eda, Nuestra historia) from the app's i18n file. */"
+  },
+  "overrides": {
+    "Navbar": {
+      "cardMode": "column"
+    },
+    "Frame": {
+      "cardMode": "column"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}

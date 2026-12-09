@@ -1,91 +1,57 @@
 @import "tailwindcss";
 
+/*
+ * "Sala de noche": dark, warm gallery walls; the photographs are the light.
+ * Contrast (WCAG) against --color-wall #16140F:
+ *   ink #F5EFE4 16:1 · ink-soft #D9CBB5 ~12:1 · ink-muted #A89A84 6.7:1
+ *   gold #C9A465 7.9:1 · dark text on gold button 7.9:1
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-wall: #16140F;
+  --color-wall-raised: #1F1C17;
+  --color-wall-line: #3A342C;
+  --color-ink: #F5EFE4;
+  --color-ink-soft: #D9CBB5;
+  --color-ink-muted: #A89A84;
+  --color-gold: #C9A465;
+  --color-gold-bright: #D4B47A;
+  --color-gold-deep: #B08A4A;
+  --color-wine: #542B2B;
+
+  /* Motion: strong custom curves; UI responses stay under 300ms. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-press: 160ms;
+  --duration-ui: 200ms;
+
+  --background: var(--color-wall);
+  --foreground: var(--color-ink);
+
+  /* Warm light thrown on the wall behind a framed photo. */
+  --spotlight: radial-gradient(ellipse at 50% 45%,
+      rgba(212, 180, 122, 0.28) 0%,
+      rgba(212, 180, 122, 0.10) 40%,
+      transparent 70%);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-wall: var(--color-wall);
+  --color-wall-raised: var(--color-wall-raised);
+  --color-wall-line: var(--color-wall-line);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-gold: var(--color-gold);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-display: var(--font-playfair-display), Georgia, serif;
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #F5EFE4;
-    --color-surface: #E9DDC8;
-    --color-gold: #B08A4A;
-    --color-gold-hover: #96713B;
-    --color-brown: #785A36;
-    --color-wine: #542B2B;
-    --color-text: #242321;
-    --color-text-muted: #817362;
-    --color-border: #D9CBB5;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-.title {
-  font-family: var(--font-playfair-display), serif;
-  font-size: 76px;
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -2px;
-  color: var(--color-text);
-}
-
-.secondaryText {
-  font-family: var(--font-lora), serif;
-  font-size: 15px;
-  line-height: 1.7;
-  color: #131312;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  width: fit-content;
-  padding: 13px 26px;
-  cursor: pointer;
-  background: #B08A4A;
-  color: #fff;
-
-  border: 1px solid #C19B5E;
-  border-radius: 30px;
-
-  font-family: 'Inter', sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-
-  transition: all 0.3s ease;
-}
-
-.btn-primary:hover {
-  background: #96713B;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 18px rgba(176, 138, 74, 0.25);
-}
-
-.btn-secondary {
-  background: transparent;
-  color: #785A36;
-
-  border: 1px solid #B08A4A;
-  border-radius: 30px;
-
-  padding: 12px 24px;
-}
-
-.btn-secondary:hover {
-  background: #E9DDC8;
+html {
+  color-scheme: dark;
 }
 
 html,
@@ -97,14 +63,288 @@ body {
 body {
   min-height: 100vh;
   min-height: 100svh;
-
   display: flex;
   flex-direction: column;
-  background-color: #F5EFE4;
+  background-color: var(--color-wall);
+  color: var(--color-ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(201, 164, 101, 0.35);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Type ---------- */
+
+.title {
+  font-family: var(--font-playfair-display), Georgia, serif;
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.eyebrow {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.secondaryText {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+}
+
+.signature {
+  font-family: var(--font-lora), Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--color-gold);
+}
+
+/* Museum label under a framed photo. */
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.caption-title {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.caption-meta {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Spotlight behind a frame ---------- */
+
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: -22% -26%;
+  z-index: -1;
+  background: var(--spotlight);
+  pointer-events: none;
+  opacity: 0.85;
+  transition: opacity 250ms ease;
+}
+
+.spotlight:focus-within::before {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 44px;
+  padding: 12px 26px;
+  cursor: pointer;
+  background: var(--color-gold);
+  color: var(--color-wall);
+  border: 1px solid var(--color-gold-bright);
+  border-radius: 30px;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-ui) ease,
+    box-shadow var(--duration-ui) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background: var(--color-gold-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201, 164, 101, 0.25);
+  }
+}
+
+/* Pressed: always wins over the hover lift, so the press is felt. */
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 24px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold-deep);
+  border-radius: 30px;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 14px;
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-ui) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    background: var(--color-wall-raised);
+  }
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
 }
 
 .main-content {
   flex: 1;
   display: flex;
   flex-direction: column;
+}
+
+/* ---------- Entrance ---------- */
+
+/* Transitions (not keyframes): if an item leaves and re-enters mid-way,
+   it retargets from where it is instead of restarting. */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 450ms var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Page transitions (React <ViewTransition>, see PageTransition.tsx) ---------- */
+
+/* The navbar is the fixed reference: it never slides with the page. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Clicks during a transition reach the live page. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Old page leaves fast; the new one arrives a touch slower, from the
+   direction of travel (the order of the Navbar links). */
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back) {
+  animation:
+    120ms ease-out both vt-fade reverse,
+    240ms var(--ease-out) both vt-slide reverse;
+}
+
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back) {
+  animation:
+    220ms var(--ease-out) 80ms both vt-fade,
+    280ms var(--ease-out) both vt-slide;
+}
+
+::view-transition-old(.nav-forward) { --vt-offset: -24px; }
+::view-transition-new(.nav-forward) { --vt-offset: 24px; }
+::view-transition-old(.nav-back) { --vt-offset: 24px; }
+::view-transition-new(.nav-back) { --vt-offset: -24px; }
+
+/* Same place, different content (gallery filters): a short crossfade. */
+::view-transition-old(.swap) {
+  animation: 120ms ease-out both vt-fade reverse;
+}
+
+::view-transition-new(.swap) {
+  animation: 200ms var(--ease-out) 60ms both vt-fade;
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-slide {
+  from {
+    translate: var(--vt-offset, 0);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+/* Fewer, gentler animations, not none: every movement (lift, press scale,
+   slides, nudges) goes; fades that help follow what changed stay. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    transform: none;
+  }
+
+  .btn-primary:hover,
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: none;
+  }
+
+  ::view-transition-old(.nav-forward),
+  ::view-transition-old(.nav-back) {
+    animation: 120ms ease-out both vt-fade reverse;
+  }
+
+  ::view-transition-new(.nav-forward),
+  ::view-transition-new(.nav-back) {
+    animation: 180ms ease-out both vt-fade;
+  }
 }
